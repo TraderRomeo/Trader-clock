@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trader Romeo Clock</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f7fb;
+      color: #333;
+      text-align: center;
+      padding-top: 50px;
+    }
+    .clock-container {
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 400px;
+      margin: auto;
+      padding: 30px;
+    }
+    .brand-title {
+      font-size: 2em;
+      color: #0077cc;
+      margin-bottom: 5px;
+    }
+    .brand-tagline {
+      font-size: 1em;
+      color: #666;
+      margin-bottom: 20px;
+    }
+    .clock-day, .clock-time, .clock-block {
+      font-size: 1.2em;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock-container">
+    <h1 class="brand-title">Trader Romeo</h1>
+    <p class="brand-tagline">Mastering the Market, One Quadrant at a Time</p>
+
+    <div class="clock-display">
+      <div id="dayDisplay" class="clock-day"></div>
+      <div id="timeDisplay" class="clock-time"></div>
+      <div id="blockDisplay" class="clock-block"></div>
+    </div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const currentDay = dayNames[now.getDay()];
+      const currentTime = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      document.getElementById("dayDisplay").textContent = "Day: " + currentDay;
+      document.getElementById("timeDisplay").textContent = "Current Time: " + currentTime;
+      document.getElementById("blockDisplay").textContent = "Active 4H Block: " + getActiveBlock(now);
+    }
+
+    function getActiveBlock(dateObj) {
+      const hour = dateObj.getHours();
+      if (hour < 4) return "00:00 – 04:00 (Low Volatility)";
+      if (hour < 8) return "04:00 – 08:00 (Moderate Volatility)";
+      if (hour < 12) return "08:00 – 12:00 (High Volatility)";
+      if (hour < 16) return "12:00 – 16:00 (Moderate Volatility)";
+      if (hour < 20) return "16:00 – 20:00 (Low Volatility)";
+      return "20:00 – 00:00 (Quiet Session)";
+    }
+
+    // Run once and then every second
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
